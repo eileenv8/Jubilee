@@ -374,6 +374,11 @@ kelm-border {
   transition: background-color 0.16s ease;
 }
 
+.work-row--link {
+  text-decoration: none;
+  color: inherit;
+}
+
 .work-row:hover {
   background: rgba(255, 56, 28, 0.04);
 }
@@ -417,6 +422,10 @@ kelm-border {
   font-size: 1.05rem;
   line-height: 1.62;
   color: rgba(244, 243, 239, 0.86);
+}
+
+.work-desc p + p {
+  margin-top: 0.5rem;
 }
 
 /* ---------- Contact Box ---------- */

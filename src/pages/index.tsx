@@ -1,12 +1,17 @@
 import { Fragment, useRef, useState } from "react";
 import type { GetStaticProps } from "next";
+import Head from "next/head";
 import Link from "next/link";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 import KelmBorder from "../components/KelmBorder";
 import type { KelmBorderHandle } from "../components/kelm-border";
 import type { BlogPost } from "../types/blog";
+import { getHomeContent, type HomeContent } from "../utils/home";
 import { getAllPosts } from "../utils/posts";
 
 interface HomeProps {
+  home: HomeContent;
   posts: BlogPost[];
 }
 
@@ -18,12 +23,31 @@ const SPECIES_OPTIONS: Array<{ id: BorderSpecies; label: string }> = [
   { id: "rose-large", label: "03 rose" },
 ];
 
-export default function Home({ posts }: HomeProps) {
+const markdownComponents: Components = {
+  a: ({ href, children }) => (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-person-link"
+    >
+      {children}
+    </a>
+  ),
+};
+
+export default function Home({ home, posts }: HomeProps) {
   const [activeSpecies, setActiveSpecies] = useState<BorderSpecies>("acanthus-large");
   const outerBorderRef = useRef<KelmBorderHandle | null>(null);
 
+  const mailtoHref = `mailto:${home.contactEmail}?subject=${encodeURIComponent(home.contactSubject)}`;
+
   return (
     <div className="folio-stage">
+      <Head>
+        <title>{home.title}</title>
+      </Head>
+
       <div className="folio-frame-wrap">
         <div className="border-toggle-dock" role="toolbar" aria-label="Generative border style">
           <span className="toggle-bracket" aria-hidden="true">[</span>
@@ -79,12 +103,12 @@ export default function Home({ posts }: HomeProps) {
           <main className="folio-sheet">
             {/* 1. Masthead */}
             <header className="masthead">
-              <p className="eyebrow">San Francisco &middot; Est. MMXXV</p>
-              <h1 className="gothic masthead-title">Jubilee Studio</h1>
+              <p className="eyebrow">{home.eyebrow}</p>
+              <h1 className="gothic masthead-title">{home.title}</h1>
               <nav className="masthead-nav" aria-label="Primary">
                 <a href="#studio">Studio</a>
                 <span className="nav-sep" aria-hidden="true">&middot;</span>
-                <a href="#work">Selected Work</a>
+                <a href="#work">{home.workHeading}</a>
                 <span className="nav-sep" aria-hidden="true">&middot;</span>
                 <a href="#journal">Journal</a>
                 <span className="nav-sep" aria-hidden="true">&middot;</span>
@@ -94,102 +118,87 @@ export default function Home({ posts }: HomeProps) {
 
             {/* 2. Studio Introduction */}
             <section id="studio" className="opening-spread" aria-label="Introduction">
-              <p>
-                Jubilee Studio is the family creative practice of{" "}
-                <a
-                  href="https://eileen.jubil.ee"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-person-link"
-                >
-                  Eileen
-                </a>{" "}
-                and{" "}
-                <a
-                  href="https://calvin.ooo"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-person-link"
-                >
-                  Calvin
-                </a>{" "}
-                Jubilee. We partner with independent founders, studios, and community third spaces
-                on brand identity, marketing strategy, and spatial design.
-              </p>
-              <p>
-                We are also practicing artists and makers &mdash; blending old-world craft,
-                generative systems, and tactile physical work across client engagements and private
-                commissions.
-              </p>
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={markdownComponents}
+              >
+                {home.introMarkdown}
+              </ReactMarkdown>
             </section>
 
             {/* 3. Selected Work Ledger */}
             <section id="work" className="section-block" aria-labelledby="work-heading">
               <div className="section-header">
                 <h2 id="work-heading" className="gothic section-title">
-                  Selected Work
+                  {home.workHeading}
                 </h2>
               </div>
 
               <div className="work-ledger">
-                <div className="work-row">
-                  <span className="mono-index">01</span>
-                  <div>
-                    <h3 className="work-client">The Fold</h3>
-                    <span className="work-role">Brand Identity &amp; Playground</span>
-                  </div>
-                  <p className="work-desc">
-                    Complete brand sprint, visual guidelines, custom logomarks, and an interactive
-                    hosted brand playground built for a thriving neighborhood creative community.
-                  </p>
-                  <span className="work-arrow" aria-hidden="true">&#8599;</span>
-                </div>
+                {home.workItems.map((item, index) => {
+                  const rowContent = (
+                    <>
+                      <span className="mono-index">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <h3 className="work-client">{item.client}</h3>
+                        {item.role && (
+                          <span className="work-role">{item.role}</span>
+                        )}
+                      </div>
+                      <div className="work-desc">
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm]}
+                          components={markdownComponents}
+                        >
+                          {item.description}
+                        </ReactMarkdown>
+                      </div>
+                      <span className="work-arrow" aria-hidden="true">
+                        &#8599;
+                      </span>
+                    </>
+                  );
 
-                <div className="work-row">
-                  <span className="mono-index">02</span>
-                  <div>
-                    <h3 className="work-client">Cuties</h3>
-                    <span className="work-role">Positioning &amp; Growth Sprint</span>
-                  </div>
-                  <p className="work-desc">
-                    Focused marketing strategy and campaign sprint helping the founder sharpen her
-                    offering and grow into earning her full-time income from the platform.
-                  </p>
-                  <span className="work-arrow" aria-hidden="true">&#8599;</span>
-                </div>
+                  if (item.url) {
+                    return (
+                      <a
+                        key={`${item.client}-${index}`}
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="work-row work-row--link"
+                      >
+                        {rowContent}
+                      </a>
+                    );
+                  }
 
-                <div className="work-row">
-                  <span className="mono-index">03</span>
-                  <div>
-                    <h3 className="work-client">ListList</h3>
-                    <span className="work-role">In-House Studio Product</span>
-                  </div>
-                  <p className="work-desc">
-                    A joyful, social wishlist and gifting app designed and built under Jubilee
-                    Studio for families curating and sharing thoughtful gifts year-round.
-                  </p>
-                  <span className="work-arrow" aria-hidden="true">&#8599;</span>
-                </div>
+                  return (
+                    <div key={`${item.client}-${index}`} className="work-row">
+                      {rowContent}
+                    </div>
+                  );
+                })}
               </div>
             </section>
 
             {/* 4. Contact */}
             <section id="contact" className="contact-section" aria-labelledby="contact-heading">
               <div className="contact-panel">
-                <p className="eyebrow eyebrow--verm">Commissions &amp; Sprints</p>
+                <p className="eyebrow eyebrow--verm">{home.contactEyebrow}</p>
                 <h2 id="contact-heading" className="gothic">
-                  Work With Us
+                  {home.contactHeading}
                 </h2>
-                <p>
-                  We take on a focused slate of brand design, marketing strategy, third-space
-                  design, and art commissions each season. Write to us with what you&rsquo;re
-                  building.
-                </p>
-                <a
-                  href="mailto:eileen@jubil.ee?subject=Working%20with%20Jubilee%20Studio"
-                  className="folio-button"
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={markdownComponents}
                 >
-                  Write to eileen@jubil.ee
+                  {home.contactMarkdown}
+                </ReactMarkdown>
+                <a href={mailtoHref} className="folio-button">
+                  {home.contactButton}
                 </a>
               </div>
             </section>
@@ -198,9 +207,9 @@ export default function Home({ posts }: HomeProps) {
             <section id="journal" className="section-block" aria-labelledby="journal-heading">
               <div className="section-header">
                 <h2 id="journal-heading" className="gothic section-title">
-                  The Family Journal
+                  {home.journalTitle}
                 </h2>
-                <p className="eyebrow">Letters &amp; Dispatches</p>
+                <p className="eyebrow">{home.journalEyebrow}</p>
               </div>
 
               <ul className="journal-list">
@@ -237,10 +246,7 @@ export default function Home({ posts }: HomeProps) {
                 </a>
                 .
               </span>
-              <span>
-                Jubilee Studio &middot; San Francisco &middot;{" "}
-                <Link href="/concepts">Explore design concepts &rarr;</Link>
-              </span>
+              <span>{home.colophonLocation}</span>
             </footer>
           </main>
         </KelmBorder>
@@ -250,10 +256,12 @@ export default function Home({ posts }: HomeProps) {
 }
 
 export const getStaticProps: GetStaticProps<HomeProps> = async () => {
+  const home = getHomeContent();
   const posts = getAllPosts();
 
   return {
     props: {
+      home,
       posts,
     },
   };
