@@ -21,17 +21,17 @@ Our experience spans many interconnected fields: community space design, brand a
 
 ## Selected Work
 
-### The Fold
+### [The Fold](/work/the-fold)
 *Program Design, Brand Identity, and Operations*
 
-Eileen prototyped and ran an event-host cooperative membership program. Calvin led brand identity development, including visual guidelines, custom logomarks, and an [interactive template playground](https://fold-brand-playground.vercel.app/) for making generative assets.
+Eileen prototyped and ran an event-host cooperative membership program. Calvin led brand identity development, including visual guidelines, custom logomarks, and an interactive template playground for making generative assets.
 
-### Cuties
+### [Cuties](https://cuties.app)
 *Positioning & Growth Sprint*
 
 Eileen implemented a focused marketing strategy and identity sprint, including coaching and research. Now the founder Christine is earning her full-time income from the platform. 
 
-### ListList
+### [ListList](https://listlist.freaking.rocks)
 *In-House Studio Product*
 
 A joyful social wishlist and gifting app designed and built under Jubilee Studio for families curating and sharing thoughtful gifts year-round.

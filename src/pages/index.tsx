@@ -136,6 +136,11 @@ export default function Home({ home, posts }: HomeProps) {
 
               <div className="work-ledger">
                 {home.workItems.map((item, index) => {
+                  const isInternal = Boolean(item.url && item.url.startsWith("/"));
+                  const descComponents: Components = item.url
+                    ? { a: ({ children }) => <span>{children}</span> }
+                    : markdownComponents;
+
                   const rowContent = (
                     <>
                       <span className="mono-index">
@@ -150,16 +155,28 @@ export default function Home({ home, posts }: HomeProps) {
                       <div className="work-desc">
                         <ReactMarkdown
                           remarkPlugins={[remarkGfm]}
-                          components={markdownComponents}
+                          components={descComponents}
                         >
                           {item.description}
                         </ReactMarkdown>
                       </div>
                       <span className="work-arrow" aria-hidden="true">
-                        &#8599;
+                        {isInternal ? "\u2192" : "\u2197"}
                       </span>
                     </>
                   );
+
+                  if (item.url && isInternal) {
+                    return (
+                      <Link
+                        key={`${item.client}-${index}`}
+                        href={item.url}
+                        className="work-row work-row--link"
+                      >
+                        {rowContent}
+                      </Link>
+                    );
+                  }
 
                   if (item.url) {
                     return (
