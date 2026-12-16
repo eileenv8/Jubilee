@@ -61,6 +61,7 @@ kelm-border {
   --bg-elevated: #111110;
   --ink: #f4f3ef;
   --ink-muted: #9e9a92;
+  --verm: #ff381c;
   --rule: rgba(244, 243, 239, 0.18);
   --rule-strong: rgba(244, 243, 239, 0.55);
 
@@ -117,46 +118,50 @@ kelm-border {
   color: var(--ink-muted);
 }
 
+.eyebrow--verm {
+  color: var(--verm);
+}
+
 /* ---------- Stylized Top Generative Border Toggle (Kelmscott Mono) ---------- */
 
 .border-toggle-dock {
   position: absolute;
-  top: 14px;
+  top: 16px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.36rem 0.75rem;
+  gap: 0.24rem;
+  padding: 0.24rem 0.55rem;
   background: #090909;
   color: #f4f3ef;
-  border: 1px solid rgba(244, 243, 239, 0.55);
+  border: 1px solid rgba(244, 243, 239, 0.52);
   box-shadow:
-    inset 0 0 0 3px #090909,
-    inset 0 0 0 4px rgba(244, 243, 239, 0.28),
-    0 0 0 6px #090909;
+    inset 0 0 0 2px #090909,
+    inset 0 0 0 3px rgba(244, 243, 239, 0.24),
+    0 0 0 4px #090909;
   font-family: "Kelmscott Mono", ui-monospace, monospace;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
   line-height: 1;
   white-space: nowrap;
 }
 
 .toggle-bracket {
   color: rgba(244, 243, 239, 0.55);
-  padding: 0 0.15rem;
+  padding: 0 0.12rem;
   user-select: none;
 }
 
 .toggle-dot {
   color: rgba(244, 243, 239, 0.38);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   user-select: none;
 }
 
 .toggle-slash {
   color: rgba(244, 243, 239, 0.42);
-  padding: 0 0.2rem;
+  padding: 0 0.14rem;
   user-select: none;
 }
 
@@ -165,10 +170,10 @@ kelm-border {
   border: 1px solid transparent;
   color: #f4f3ef;
   font-family: "Kelmscott Mono", ui-monospace, monospace;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
   line-height: 1.2;
   letter-spacing: 0.03em;
-  padding: 0.26rem 0.52rem;
+  padding: 0.2rem 0.42rem;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -194,6 +199,25 @@ kelm-border {
 .species-btn--regrow:hover {
   color: #f4f3ef;
   border-color: rgba(244, 243, 239, 0.55);
+}
+
+.toggle-git-link {
+  text-decoration: none;
+  color: rgba(244, 243, 239, 0.78);
+}
+
+.folio-stage .species-btn:hover,
+.folio-stage .species-btn--regrow:hover,
+.folio-stage .toggle-git-link:hover {
+  border-color: var(--verm);
+  color: var(--verm);
+}
+
+.folio-stage .species-btn--active,
+.folio-stage .species-btn--active:hover {
+  background: var(--verm);
+  border-color: var(--verm);
+  color: #090909;
 }
 
 /* ---------- Masthead ---------- */
@@ -238,8 +262,8 @@ kelm-border {
 }
 
 .masthead-nav a:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: var(--verm);
+  border-bottom-color: var(--verm);
 }
 
 .nav-sep {
@@ -260,6 +284,18 @@ kelm-border {
 .opening-spread p + p {
   margin-top: 1.1rem;
   color: rgba(244, 243, 239, 0.86);
+}
+
+.inline-person-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--verm);
+  text-underline-offset: 4px;
+  transition: color 0.16s ease;
+}
+
+.inline-person-link:hover {
+  color: var(--verm);
 }
 
 /* ---------- Sections & Hairline Grid ---------- */
@@ -330,11 +366,29 @@ kelm-border {
 
 .work-row {
   display: grid;
-  grid-template-columns: 44px minmax(150px, 215px) 1fr;
+  grid-template-columns: 44px minmax(150px, 215px) 1fr 22px;
   gap: 0.45rem 1.5rem;
   align-items: baseline;
-  padding: 1.2rem 0;
+  padding: 1.2rem 0.35rem;
   border-bottom: 1px solid var(--rule);
+  transition: background-color 0.16s ease;
+}
+
+.work-row:hover {
+  background: rgba(255, 56, 28, 0.04);
+}
+
+.work-row:hover .mono-index,
+.work-row:hover .work-arrow {
+  color: var(--verm);
+}
+
+.work-arrow {
+  font-family: "Kelmscott Mono", ui-monospace, monospace;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  justify-self: end;
+  transition: color 0.16s ease;
 }
 
 .work-row:last-child {
@@ -406,8 +460,9 @@ kelm-border {
 }
 
 .folio-button:hover {
-  background: transparent;
-  color: var(--ink);
+  background: var(--verm);
+  border-color: var(--verm);
+  color: #090909;
 }
 
 /* ---------- Family Journal ---------- */
@@ -431,8 +486,7 @@ kelm-border {
 }
 
 .journal-link:hover .journal-title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--verm);
 }
 
 .journal-title {
@@ -474,6 +528,11 @@ kelm-border {
 .colophon a {
   color: var(--ink);
   text-underline-offset: 3px;
+  transition: color 0.16s ease;
+}
+
+.colophon a:hover {
+  color: var(--verm);
 }
 
 /* ---------- Article / Post Reading View ---------- */
@@ -499,6 +558,7 @@ kelm-border {
 }
 
 .back-link:hover {
+  color: var(--verm);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -571,6 +631,11 @@ kelm-border {
 .prose-article a {
   color: var(--ink);
   text-underline-offset: 3px;
+  transition: color 0.16s ease;
+}
+
+.prose-article a:hover {
+  color: var(--verm);
 }
 
 .prose-article img {
@@ -596,6 +661,11 @@ kelm-border {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 0.16s ease;
+}
+
+.email-signup a:hover {
+  color: var(--verm);
 }
 
 /* ---------- Legacy utility pages (/pizza) ---------- */
@@ -628,6 +698,10 @@ kelm-border {
     grid-template-columns: 1fr;
     gap: 0.3rem;
   }
+
+  .work-arrow {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -636,13 +710,13 @@ kelm-border {
     max-width: calc(100% - 16px);
     flex-wrap: wrap;
     justify-content: center;
-    padding: 0.28rem 0.5rem;
-    gap: 0.2rem;
-    font-size: 0.72rem;
+    padding: 0.2rem 0.42rem;
+    gap: 0.16rem;
+    font-size: 0.66rem;
   }
 
   .species-btn {
-    font-size: 0.72rem;
-    padding: 0.22rem 0.38rem;
+    font-size: 0.66rem;
+    padding: 0.18rem 0.34rem;
   }
 }
