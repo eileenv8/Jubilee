@@ -3,7 +3,7 @@ set -euo pipefail
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-DEFAULT_SOURCE="/Users/emvj/Documents/EMVJ/Projects/Jubilee/Website Copy.md"
+DEFAULT_SOURCE="/Users/emvj/Documents/EMVJ/Projects/Jubilee/Jubilee Studio Website Copy.md"
 SOURCE_FILE="${1:-$DEFAULT_SOURCE}"
 REPO="eileenv8/Jubilee"
 TARGET_PATH="content/home.md"
@@ -20,7 +20,7 @@ if ! command -v gh >/dev/null 2>&1; then
 fi
 
 CURRENT_SHA=$(gh api "repos/${REPO}/contents/${TARGET_PATH}?ref=${BRANCH}" --jq '.sha')
-CONTENT_B64=$(base64 < "$SOURCE_FILE" | tr -d '\n')
+CONTENT_B64=$(/usr/bin/perl -0777 -pe 's/\n*```dataviewjs.*?```\n*/\n\n/gs; s/\s+\z/\n/' "$SOURCE_FILE" | base64 | tr -d '\n')
 
 gh api --method PUT "repos/${REPO}/contents/${TARGET_PATH}" \
   -f message="Update homepage copy from Obsidian" \
