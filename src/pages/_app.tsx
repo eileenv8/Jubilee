@@ -1,10 +1,10 @@
 import type { AppProps } from "next/app";
 import Head from "next/head";
-import { EB_Garamond, Grenze_Gotisch } from "next/font/google";
+import { EB_Garamond, Pirata_One } from "next/font/google";
 import "../styles/index.css";
 
-const gothic = Grenze_Gotisch({
-  weight: ["400", "500", "600"],
+const gothic = Pirata_One({
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
