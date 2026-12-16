@@ -1,11 +1,13 @@
 import type { AppProps } from "next/app";
 import Head from "next/head";
-import { EB_Garamond, Pirata_One } from "next/font/google";
+import localFont from "next/font/local";
+import { EB_Garamond } from "next/font/google";
 import "../styles/index.css";
 
-const gothic = Pirata_One({
+const gothic = localFont({
+  src: "../fonts/Chomsky.woff2",
   weight: "400",
-  subsets: ["latin"],
+  style: "normal",
   display: "swap",
 });
 
