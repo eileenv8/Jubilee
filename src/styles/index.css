@@ -97,7 +97,7 @@ kelm-border {
 
 .gothic {
   font-family: var(--font-gothic, serif);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.1;
   letter-spacing: 0.01em;
 }
@@ -336,7 +336,7 @@ kelm-border {
 
 .offering-card h3 {
   font-family: var(--font-gothic, serif);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.85rem;
   line-height: 1.15;
   margin: 0.35rem 0 0.7rem;
@@ -402,6 +402,7 @@ kelm-border {
 
 .work-client {
   font-family: var(--font-gothic, serif);
+  font-weight: 500;
   font-size: 1.65rem;
   line-height: 1.15;
   color: var(--ink);
@@ -500,6 +501,7 @@ kelm-border {
 
 .journal-title {
   font-family: var(--font-gothic, serif);
+  font-weight: 500;
   font-size: 1.6rem;
   line-height: 1.2;
   color: var(--ink);
@@ -606,7 +608,7 @@ kelm-border {
 
 .prose-article h2 {
   font-family: var(--font-gothic, serif);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.95rem;
   margin: 2.2rem 0 0.8rem;
   color: var(--ink);

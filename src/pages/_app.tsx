@@ -1,10 +1,10 @@
 import type { AppProps } from "next/app";
 import Head from "next/head";
-import { EB_Garamond, UnifrakturMaguntia } from "next/font/google";
+import { EB_Garamond, Grenze_Gotisch } from "next/font/google";
 import "../styles/index.css";
 
-const gothic = UnifrakturMaguntia({
-  weight: "400",
+const gothic = Grenze_Gotisch({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -29,7 +29,7 @@ export default function App({ Component, pageProps }: AppProps) {
       </Head>
       <style jsx global>{`
         :root {
-          --font-gothic: ${gothic.style.fontFamily}, "Old English Text MT", serif;
+          --font-gothic: ${gothic.style.fontFamily}, Georgia, serif;
           --font-serif: ${garamond.style.fontFamily}, Georgia, serif;
         }
       `}</style>
