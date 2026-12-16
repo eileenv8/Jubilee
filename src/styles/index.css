@@ -72,8 +72,7 @@ kelm-border {
 
 .folio-frame-wrap {
   position: relative;
-  max-width: 1220px;
-  margin: 0 auto;
+  width: 100%;
   min-height: 100vh;
 }
 
@@ -223,6 +222,9 @@ kelm-border {
 /* ---------- Masthead ---------- */
 
 .masthead {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
   text-align: center;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--rule);
@@ -301,6 +303,9 @@ kelm-border {
 /* ---------- Sections & Hairline Grid ---------- */
 
 .section-block {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
   margin-top: 3rem;
 }
 
@@ -432,6 +437,9 @@ kelm-border {
 /* ---------- Contact Box ---------- */
 
 .contact-section {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
   margin-top: 3rem;
 }
 
@@ -523,6 +531,9 @@ kelm-border {
 /* ---------- Minimal Footer Colophon ---------- */
 
 .colophon {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
   margin-top: 3rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
