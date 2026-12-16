@@ -15,26 +15,26 @@ colophon_location: Jubilee Studio · San Francisco
 
 ## Studio
 
-Jubilee Studio is the family creative practice of [Eileen](https://eileen.jubil.ee) and [Calvin](https://calvin.ooo) Jubilee. We partner with independent founders, studios, and community third spaces on brand identity, marketing strategy, and spatial design.
+Jubilee Studio is the family business of [Eileen](https://eileen.jubil.ee) and [Calvin](https://calvin.ooo) Jubilee. 
 
-We are also practicing artists and makers — blending old-world craft, generative systems, and tactile physical work across client engagements and private commissions.
+Our experience spans many interconnected fields: community space design, brand and UX design, marketing strategy, and more. 
 
 ## Selected Work
 
 ### The Fold
-*Brand Identity & Playground*
+*Program Design, Brand Identity, and Operations*
 
-Complete brand sprint, visual guidelines, custom logomarks, and an interactive hosted brand playground built for a thriving neighborhood creative community.
+Eileen prototyped and ran an event-host cooperative membership program. Calvin led brand identity development, including visual guidelines, custom logomarks, and an [interactive template playground](https://fold-brand-playground.vercel.app/) for making generative assets.
 
 ### Cuties
 *Positioning & Growth Sprint*
 
-Focused marketing strategy and campaign sprint helping the founder sharpen her offering and grow into earning her full-time income from the platform.
+Eileen implemented a focused marketing strategy and identity sprint, including coaching and research. Now the founder Christine is earning her full-time income from the platform. 
 
 ### ListList
 *In-House Studio Product*
 
-A joyful, social wishlist and gifting app designed and built under Jubilee Studio for families curating and sharing thoughtful gifts year-round.
+A joyful social wishlist and gifting app designed and built under Jubilee Studio for families curating and sharing thoughtful gifts year-round.
 
 ## Work With Us
 
