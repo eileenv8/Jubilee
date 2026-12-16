@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 /* Keep default body light so legacy utility routes (/invoice, /pizza) stay legible */
@@ -52,6 +53,10 @@ kelm-border {
   display: block;
   position: relative;
   box-sizing: border-box;
+}
+
+kelm-border:not(:defined) {
+  padding: var(--kelm-pt, 64px) var(--kelm-pr, 64px) var(--kelm-pb, 76.8px) var(--kelm-pl, 64px);
 }
 
 /* ---------- White-on-Black Architectural Folio ---------- */
@@ -975,5 +980,9 @@ kelm-border {
   .species-btn {
     font-size: 0.66rem;
     padding: 0.18rem 0.34rem;
+  }
+
+  kelm-border:not(:defined) {
+    padding: 22px 22px 26.4px 22px;
   }
 }

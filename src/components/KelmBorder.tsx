@@ -91,10 +91,22 @@ export const KelmBorder = forwardRef<KelmBorderHandle | null, KelmBorderProps>(f
   }, [onRender]);
 
   const effectiveMargin = isMobile && mobileMargin !== undefined ? mobileMargin : margin;
+  const padTop = margins ? margins.top : effectiveMargin;
+  const padRight = margins ? margins.right : effectiveMargin;
+  const padBottom = margins ? margins.bottom : effectiveMargin * bottomRatio;
+  const padLeft = margins ? margins.left : effectiveMargin;
+
+  const hostStyle: CSSProperties & Record<string, string | number | undefined> = {
+    ...style,
+    "--kelm-pt": `${padTop}px`,
+    "--kelm-pr": `${padRight}px`,
+    "--kelm-pb": `${padBottom}px`,
+    "--kelm-pl": `${padLeft}px`,
+  };
 
   const attrs: Record<string, unknown> = {
     ref: el,
-    style,
+    style: hostStyle,
     margin: margins ? undefined : String(effectiveMargin),
     "bottom-ratio": margins ? undefined : String(bottomRatio),
     margins: margins ? `${margins.top} ${margins.right} ${margins.bottom} ${margins.left}` : undefined,

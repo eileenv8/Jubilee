@@ -49,7 +49,7 @@ export function seedFromString(s: string): number {
 const TEMPLATE = `
 <style>
   :host { display: block; position: relative; box-sizing: border-box; }
-  .svg { position: absolute; inset: 0; pointer-events: none; }
+  .svg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; contain: layout style paint; }
   .svg svg { display: block; width: 100%; height: 100%; }
   .content { position: relative; box-sizing: border-box; min-height: 100%; }
 </style>
@@ -95,12 +95,17 @@ export function registerKelmBorder(
       private timer = 0;
       private settleTimer = 0;
       private lastKey = "";
-      private lastSize = "";
+      private lastWidth = 0;
+      private lastHeight = 0;
       private grown = false;
+      private initialized = false;
+      private animatingUntil = 0;
+      private initCancelled = false;
       style_overrides: Record<string, number | string> = {};
       species_overrides: Record<string, unknown> = {};
 
       connectedCallback(): void {
+        this.initCancelled = false;
         if (!this.shadowRoot) {
           const root = this.attachShadow({ mode: "open" });
           root.innerHTML = TEMPLATE;
@@ -110,10 +115,30 @@ export function registerKelmBorder(
         this.applyMargins();
         this.observer = new ResizeObserver(() => this.onResize());
         this.observer.observe(this);
-        this.scheduleRender();
+
+        const fontsReady =
+          typeof document !== "undefined" && document.fonts?.ready
+            ? Promise.race([
+                document.fonts.ready,
+                new Promise<void>((resolve) => window.setTimeout(resolve, 400)),
+              ])
+            : Promise.resolve();
+
+        void fontsReady.then(() => {
+          if (this.initCancelled || !this.isConnected) return;
+          window.requestAnimationFrame(() => {
+            if (this.initCancelled || !this.isConnected) return;
+            this.initialized = true;
+            const r = this.getBoundingClientRect();
+            this.lastWidth = Math.round(r.width);
+            this.lastHeight = Math.round(r.height);
+            this.render(!this.grown && this.animateMode !== "none");
+          });
+        });
       }
 
       disconnectedCallback(): void {
+        this.initCancelled = true;
         this.observer?.disconnect();
         window.clearTimeout(this.timer);
         window.clearTimeout(this.settleTimer);
@@ -126,11 +151,25 @@ export function registerKelmBorder(
       }
 
       private onResize(): void {
+        if (!this.initialized) return;
         const r = this.getBoundingClientRect();
-        const size = `${Math.round(r.width)}x${Math.round(r.height)}`;
-        if (size === this.lastSize) return;
-        this.lastSize = size;
-        this.scheduleRender();
+        const w = Math.round(r.width);
+        const h = Math.round(r.height);
+        const dw = Math.abs(w - this.lastWidth);
+        const dh = Math.abs(h - this.lastHeight);
+        if (dw < 4 && dh < 6) return;
+
+        const remaining = this.animatingUntil - performance.now();
+        if (remaining > 0 && dw < 16) {
+          window.clearTimeout(this.timer);
+          this.timer = window.setTimeout(
+            () => this.render(false),
+            Math.ceil(remaining + 120),
+          );
+          return;
+        }
+
+        this.scheduleRender(240);
         if (this.grown && this.animateMode === "always") {
           window.clearTimeout(this.settleTimer);
           this.settleTimer = window.setTimeout(() => this.render(true), 400);
@@ -142,15 +181,15 @@ export function registerKelmBorder(
       }
 
       attributeChangedCallback(name: string): void {
-        if (this.isConnected) {
-          this.applyMargins();
-          this.lastKey = "";
-          if (name === "species" && this.grown && this.animateMode !== "none") {
-            window.clearTimeout(this.timer);
-            this.timer = window.setTimeout(() => this.render(true), 80);
-          } else {
-            this.scheduleRender();
-          }
+        if (!this.isConnected) return;
+        this.applyMargins();
+        if (!this.initialized) return;
+        this.lastKey = "";
+        window.clearTimeout(this.timer);
+        if (name === "species" && this.animateMode !== "none") {
+          this.timer = window.setTimeout(() => this.render(true), 40);
+        } else {
+          this.scheduleRender(80);
         }
       }
 
@@ -179,11 +218,11 @@ export function registerKelmBorder(
         this.content.style.padding = `${m.top}px ${m.right}px ${m.bottom}px ${m.left}px`;
       }
 
-      scheduleRender(): void {
+      scheduleRender(delayMs = 80): void {
         window.clearTimeout(this.timer);
         this.timer = window.setTimeout(
           () => this.render(!this.grown && this.animateMode !== "none"),
-          80,
+          delayMs,
         );
       }
 
@@ -229,7 +268,15 @@ export function registerKelmBorder(
         if (spec.width < 2 || spec.height < 2) return;
         const key = JSON.stringify(spec);
         if (key === this.lastKey && !animated) return;
-        if (animated) this.grown = true;
+        this.lastWidth = spec.width;
+        this.lastHeight = spec.height;
+        if (animated) {
+          this.grown = true;
+          const durSec = Number(spec.style?.animate_seconds) || 4.5;
+          this.animatingUntil = performance.now() + durSec * 1000;
+        } else {
+          this.animatingUntil = 0;
+        }
         this.lastKey = key;
         const t0 = performance.now();
         const svg = generator(key);
