@@ -247,7 +247,10 @@ export default function Home({ posts }: HomeProps) {
                 </a>
                 .
               </span>
-              <span>Jubilee Studio &middot; San Francisco</span>
+              <span>
+                Jubilee Studio &middot; San Francisco &middot;{" "}
+                <Link href="/concepts">Explore design concepts &rarr;</Link>
+              </span>
             </footer>
           </main>
         </KelmBorder>
