@@ -1,0 +1,52 @@
+name: Build Kelmscott WASM
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Jubilee
+        uses: actions/checkout@v4
+
+      - name: Checkout kelmscott-borders
+        uses: actions/checkout@v4
+        with:
+          repository: seeddisperser/kelmscott-borders
+          ref: main
+          path: _kelmscott-borders
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+      - name: Build kelm-wasm into public/wasm
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/public/wasm"
+          wasm-pack build _kelmscott-borders/crates/kelm-wasm \
+            --target web \
+            --out-dir "$GITHUB_WORKSPACE/public/wasm" \
+            --out-name kelm_wasm \
+            --release
+          rm -f "$GITHUB_WORKSPACE/public/wasm/.gitignore" "$GITHUB_WORKSPACE/public/wasm/package.json"
+
+      - name: Commit compiled WASM
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/wasm
+          if git diff --cached --quiet; then
+            echo "No changes to public/wasm"
+          else
+            git commit -m "Build kelm-wasm from seeddisperser/kelmscott-borders"
+            git push
+          fi

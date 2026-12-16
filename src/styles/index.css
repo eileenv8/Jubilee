@@ -1,63 +1,627 @@
-root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --text-color: #111827;
-    --text-light: #6b7280;
-    --background: #ffffff;
-    --background-alt: #f9fafb;
-    --border-color: #e5e7eb;
-    --spacing-small: 0.5rem;
-    --spacing-medium: 1rem;
-    --spacing-large: 2rem;
-  }
-  
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  
-  body {
-    font-family: monospace;
-    line-height: 1.6;
-    color: var(--text-color);
-    background: var(--background);
-    padding: var(--spacing-medium);
-  }
-
-  .askii {
-    color: white
-  }
-
-  html {
-    padding: 8px;
-  }
-
-  button {
-    font-family: monospace;
-  }
-
-  input {
-    font-family: monospace;
-  }
-
-  .blog {
-    max-width: 700px;
-  }
-
-  img {
-    width: 100%;
-  }
-
-  .pizza-animation {
-    text-align: center;
-    margin: 20px 0;
-    font-size: 2rem;
-    animation: spin 10s linear infinite;
-    display: inline-block;
+:root {
+  --paper: #f4edd9;
+  --paper-light: #f9f4e6;
+  --ink: #120f0c;
+  --ink-muted: #554a3f;
+  --rubric: #9b2619;
+  --rubric-hover: #741a10;
+  --rule: rgba(18, 15, 12, 0.22);
 }
-  
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 18px;
+  line-height: 1.68;
+  color: var(--ink);
+  background: var(--paper-light);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Kelmscott Folio Layout ---------- */
+
+.folio-stage {
+  background: var(--ink);
+  min-height: 100vh;
+}
+
+.folio-outer {
+  min-height: 100vh;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.folio-sheet {
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4.5vw, 4rem) clamp(1.35rem, 4.5vw, 4.25rem);
+  min-height: calc(100vh - 160px);
+}
+
+.folio-sheet--article {
+  max-width: 880px;
+}
+
+.gothic {
+  font-family: var(--font-gothic, serif);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+}
+
+.rubric-eyebrow {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rubric);
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  text-align: center;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2.75rem;
+}
+
+.masthead-title {
+  font-size: clamp(2.85rem, 6.8vw, 4.85rem);
+  margin: 0.45rem 0 0.65rem;
+  color: var(--ink);
+}
+
+.masthead-deck {
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+  color: var(--ink-muted);
+  max-width: 44ch;
+  margin: 0 auto 1.6rem;
+}
+
+.masthead-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.masthead-nav a {
+  text-decoration: none;
+  padding: 0.2rem 0.35rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.masthead-nav a:hover {
+  color: var(--rubric);
+  border-bottom-color: var(--rubric);
+}
+
+.fleuron {
+  color: var(--rubric);
+  user-select: none;
+}
+
+/* ---------- Opening Spread & Woodcut Drop-Cap ---------- */
+
+.opening-spread {
+  max-width: 62ch;
+  margin: 0 auto 2.5rem;
+  font-size: 1.2rem;
+  line-height: 1.74;
+}
+
+.opening-spread p + p {
+  margin-top: 1.15rem;
+}
+
+.opening-spread::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.kelm-initial {
+  position: relative;
+  float: left;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.28rem 1.35rem 0.5rem 0;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  background: var(--ink);
+  user-select: none;
+}
+
+.kelm-initial-bg,
+.kelm-initial-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.kelm-initial-bg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kelm-initial-fallback {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--ink);
+}
+
+.kelm-initial-letter {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-gothic, serif);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--paper);
+  text-shadow:
+    0 2px 6px rgba(18, 15, 12, 0.95),
+    0 0 12px rgba(18, 15, 12, 0.9),
+    1px 1px 0 var(--ink),
+    -1px -1px 0 var(--ink);
+}
+
+/* ---------- Botanical Woodcut Divider ---------- */
+
+.kelm-divider {
+  width: 100%;
+  margin: 2.5rem 0;
+  overflow: hidden;
+}
+
+.kelm-divider-svg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kelm-divider-fallback {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rubric);
+  letter-spacing: 0.3em;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- Sections & Offerings Grid ---------- */
+
+.section-block {
+  margin-top: 3rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-top: 0.3rem;
+}
+
+.offerings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.offering-frame {
+  height: 100%;
+}
+
+.offering-card {
+  background: var(--paper-light);
+  padding: 1.65rem 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.offering-card h3 {
+  font-family: var(--font-gothic, serif);
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.15;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.offering-card p {
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.offering-lead {
+  margin-top: 1.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Selected Work Ledger ---------- */
+
+.work-ledger {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) 1fr;
+  gap: 0.5rem 2rem;
+  padding: 1.35rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-row:last-child {
+  border-bottom: none;
+}
+
+.work-client {
+  font-family: var(--font-gothic, serif);
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+
+.work-role {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rubric);
+}
+
+.work-desc {
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+/* ---------- Inverted Ink Contact Folio ---------- */
+
+.contact-section {
+  margin-top: 3.25rem;
+}
+
+.inverted-cta {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.inverted-cta .rubric-eyebrow {
+  color: #e48b7e;
+}
+
+.inverted-cta h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3rem);
+  margin: 0.35rem 0 0.85rem;
+  color: var(--paper);
+}
+
+.inverted-cta p {
+  max-width: 50ch;
+  margin: 0 auto 1.65rem;
+  font-size: 1.12rem;
+  color: rgba(244, 237, 217, 0.9);
+}
+
+.folio-button {
+  display: inline-block;
+  padding: 0.72rem 1.75rem;
+  border: 1px solid var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.folio-button:hover {
+  background: var(--rubric);
+  border-color: var(--rubric);
+  color: var(--paper);
+}
+
+/* ---------- Family Journal & Newsletters ---------- */
+
+.journal-list {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.journal-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.journal-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  padding: 1.15rem 0.25rem;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.journal-link:hover .journal-title {
+  color: var(--rubric);
+}
+
+.journal-title {
+  font-family: var(--font-gothic, serif);
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.journal-meta {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rubric);
+}
+
+.journal-excerpt {
+  width: 100%;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Colophon & Interactive Controls ---------- */
+
+.colophon {
+  margin-top: 3.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.colophon-note {
+  font-style: italic;
+}
+
+.colophon-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.species-btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  padding: 0.28rem 0.68rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.16s ease;
+}
+
+.species-btn:hover {
+  border-color: var(--rubric);
+  color: var(--rubric);
+}
+
+.species-btn--active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.species-btn--active:hover {
+  color: var(--paper);
+}
+
+/* ---------- Article / Post Reading View ---------- */
+
+.article-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.back-link {
+  text-decoration: none;
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rubric);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.article-header {
+  text-align: center;
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+.article-title {
+  font-size: clamp(2.35rem, 5.4vw, 3.65rem);
+  margin: 0.5rem 0 0.75rem;
+}
+
+.article-description {
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 1.15rem;
+}
+
+.prose-article {
+  max-width: 62ch;
+  margin: 0 auto;
+  font-size: 1.18rem;
+  line-height: 1.76;
+}
+
+.prose-article p + p {
+  margin-top: 1.2rem;
+}
+
+.prose-article h2 {
+  font-family: var(--font-gothic, serif);
+  font-weight: 400;
+  font-size: 2rem;
+  margin: 2.25rem 0 0.85rem;
+}
+
+.prose-article h3 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 600;
+  font-size: 1.35rem;
+  margin: 1.75rem 0 0.65rem;
+  color: var(--rubric);
+}
+
+.prose-article ul,
+.prose-article ol {
+  margin: 1rem 0 1.25rem 1.5rem;
+}
+
+.prose-article li + li {
+  margin-top: 0.45rem;
+}
+
+.prose-article blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--rubric);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.prose-article a {
+  color: var(--rubric);
+  text-underline-offset: 3px;
+}
+
+.prose-article img {
+  margin: 1.75rem auto;
+  border: 1px solid var(--ink);
+  padding: 4px;
+  background: var(--paper-light);
+}
+
+.article-footer {
+  max-width: 62ch;
+  margin: 3rem auto 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.email-signup a {
+  color: var(--rubric);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.email-signup a:hover {
+  color: var(--rubric-hover);
+}
+
+/* ---------- Legacy utility pages (/pizza) ---------- */
+
+.pizza-animation {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 2rem;
+  animation: spin 10s linear infinite;
+  display: inline-block;
+}
+
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 760px) {
+  .offerings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kelm-initial {
+    margin: 0.2rem 1rem 0.4rem 0;
+  }
 }

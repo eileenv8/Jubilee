@@ -1,11 +1,14 @@
-import { GetStaticProps, GetStaticPaths } from 'next';
-import { ParsedUrlQuery } from 'querystring';
-import Link from 'next/link';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import { BlogPost } from '../../types/blog';
-import { getAllPosts, getPostBySlug } from '../../utils/posts';
-import EmailSignup from '@/src/components/EmailSignup';
+import type { GetStaticPaths, GetStaticProps } from "next";
+import Head from "next/head";
+import Link from "next/link";
+import type { ParsedUrlQuery } from "querystring";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import EmailSignup from "../../components/EmailSignup";
+import KelmBorder from "../../components/KelmBorder";
+import KelmDivider from "../../components/KelmDivider";
+import type { BlogPost } from "../../types/blog";
+import { getAllPosts, getPostBySlug } from "../../utils/posts";
 
 interface PostProps {
   post: BlogPost;
@@ -18,68 +21,84 @@ interface Params extends ParsedUrlQuery {
 export default function Post({ post }: PostProps) {
   if (!post) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        <h1 className="text-2xl font-bold">Post not found</h1>
-        <Link href="/" className="text-blue-600 hover:text-blue-800">
-          ← Home
-        </Link>
+      <div className="folio-stage">
+        <main className="folio-sheet folio-sheet--article">
+          <h1 className="gothic article-title">Entry Not Found</h1>
+          <Link href="/" className="back-link">
+            &larr; Jubilee Studio
+          </Link>
+        </main>
       </div>
     );
   }
 
-  return (
-    <div className="blog">
-      <article className="max-w-4xl mx-auto px-4 py-8">
-        <Link 
-          href="/"
-          className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8"
-        >
-          ← Home
-        </Link>
-        
-        <header className="mb-8">
-          <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
-          <div className="flex items-center justify-between mb-4">
-            <time className="text-gray-600">
-              {new Date(post.date).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}
-            </time>
-          </div>
-          <div>
-            <h3>Stay in touch</h3>
-            <p>Welcome to our blog, your best source of information about the Jubilees. Stay tuned for updates, and sign up for our mailing list.</p>
-            <EmailSignup />
-          </div>
-        </header>
+  const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
-        <div className="prose prose-lg max-w-none">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-          >
-            {post.content}
-          </ReactMarkdown>
-        </div>
-        <div>
+  return (
+    <div className="folio-stage">
+      <Head>
+        <title>{post.title} &mdash; Jubilee Studio</title>
+      </Head>
+
+      <KelmBorder
+        className="folio-outer"
+        species="grape-large"
+        margin={62}
+        mobileMargin={24}
+        bottomRatio={1.35}
+        animate
+        animateSeconds={3.8}
+        ink="#120f0c"
+        paper="#f4edd9"
+      >
+        <article className="folio-sheet folio-sheet--article">
+          <div className="article-topbar">
+            <Link href="/" className="back-link">
+              &larr; Jubilee Studio
+            </Link>
+            <time className="rubric-eyebrow">{formattedDate}</time>
+          </div>
+
+          <header className="article-header">
+            <p className="rubric-eyebrow">Family Journal</p>
+            <h1 className="gothic article-title">{post.title}</h1>
+            {post.description && <p className="article-description">{post.description}</p>}
+          </header>
+
+          <KelmDivider species="rose-small" height={34} seed={29} />
+
+          <div className="prose-article">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+          </div>
+
+          <footer className="article-footer">
+            <p className="rubric-eyebrow">Stay in Touch</p>
+            <p>
+              Dispatches from Eileen, Calvin, and Arthur Jubilee &mdash; new letters are published
+              here each season.
+            </p>
             <EmailSignup />
-        </div>
-      </article>
+          </footer>
+        </article>
+      </KelmBorder>
     </div>
   );
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = getAllPosts();
-  
+
   return {
     paths: posts.map((post) => ({
       params: {
         slug: post.slug,
       },
     })),
-    fallback: false, // Return 404 for non-existent slugs
+    fallback: false,
   };
 };
 
@@ -91,7 +110,7 @@ export const getStaticProps: GetStaticProps<PostProps, Params> = async ({ params
   }
 
   const post = getPostBySlug(params.slug);
-  
+
   if (!post) {
     return {
       notFound: true,
