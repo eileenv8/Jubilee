@@ -20,7 +20,7 @@ if ! command -v gh >/dev/null 2>&1; then
 fi
 
 CURRENT_SHA=$(gh api "repos/${REPO}/contents/${TARGET_PATH}?ref=${BRANCH}" --jq '.sha')
-CONTENT_B64=$(/usr/bin/perl -0777 -pe 's/(?:^|\n)\x60{3}dataviewjs\b.*?\n\x60{3}[ \t]*(?:\n|$)/\n\n/gs; s/\s+\z/\n/' "$SOURCE_FILE" | base64 | tr -d '\n')
+CONTENT_B64=$(/usr/bin/perl -0777 -pe 's/\n*\x60{3}dataviewjs\b.*?\n\x60{3}[ \t]*\n*/\n\n/gs; s/\s+\z/\n/' "$SOURCE_FILE" | base64 | tr -d '\n')
 
 gh api --method PUT "repos/${REPO}/contents/${TARGET_PATH}" \
   -f message="Update homepage copy from Obsidian" \
