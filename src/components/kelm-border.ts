@@ -141,11 +141,16 @@ export function registerKelmBorder(
         this.render(true);
       }
 
-      attributeChangedCallback(): void {
+      attributeChangedCallback(name: string): void {
         if (this.isConnected) {
           this.applyMargins();
           this.lastKey = "";
-          this.scheduleRender();
+          if (name === "species" && this.grown && this.animateMode !== "none") {
+            window.clearTimeout(this.timer);
+            this.timer = window.setTimeout(() => this.render(true), 80);
+          } else {
+            this.scheduleRender();
+          }
         }
       }
 
