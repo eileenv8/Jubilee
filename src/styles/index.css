@@ -920,6 +920,39 @@ kelm-border:not(:defined) {
   object-fit: contain;
 }
 
+.case-slides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.case-slide {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--bg-elevated);
+}
+
+.case-slide--wide {
+  grid-column: 1 / -1;
+}
+
+.case-slide img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.case-slide-caption {
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--rule);
+  font-family: "Kelmscott Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
 /* ---------- Legacy utility pages (/pizza) ---------- */
 
 .pizza-animation {
@@ -961,7 +994,8 @@ kelm-border:not(:defined) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .case-type-spec {
+  .case-type-spec,
+  .case-slides-grid {
     grid-template-columns: 1fr;
   }
 }

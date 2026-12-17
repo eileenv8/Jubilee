@@ -38,6 +38,55 @@ const TEXTURE_AND_DRAWINGS = [
   { src: "/work/the-fold/images/drawing-05.png", alt: "Tactile studio object ink drawing for The Fold", paper: true },
 ];
 
+const GUIDELINE_SLIDES: Array<{ src: string; alt: string; caption: string; wide?: boolean }> = [
+  {
+    src: "/work/the-fold/guidelines/01-cover.jpg",
+    alt: "Brand Guidelines title slide in orange on oxblood",
+    caption: "Brand guidelines",
+    wide: true,
+  },
+  {
+    src: "/work/the-fold/guidelines/02-overlapping-connection.jpg",
+    alt: "Overlapping blue, orange and green riso squares titled Overlapping connection",
+    caption: "Roots · Overlapping connection",
+  },
+  {
+    src: "/work/the-fold/guidelines/03-type.jpg",
+    alt: "Type scale from Quilted space-time down to small caps labels",
+    caption: "Type · Hierarchy",
+  },
+  {
+    src: "/work/the-fold/guidelines/04-color-ramps.jpg",
+    alt: "Five color ramps for paper, blue, green, orange and oxblood, steps 50 to 950",
+    caption: "Color · Five ramps",
+  },
+  {
+    src: "/work/the-fold/guidelines/05-generative-forms.jpg",
+    alt: "Generated wireframe meshes, wobbling circles on grids and isometric blocks",
+    caption: "Assets · Generative forms",
+  },
+  {
+    src: "/work/the-fold/guidelines/06-dithered-surfaces.jpg",
+    alt: "Eighteen dithered surfaces folding like cloth",
+    caption: "Assets · Dithered surfaces",
+  },
+  {
+    src: "/work/the-fold/guidelines/07-posters-and-jacket.jpg",
+    alt: "Riso event posters on a wall and an orange work jacket with the FOLD patch",
+    caption: "Application · Posters & workwear",
+  },
+  {
+    src: "/work/the-fold/guidelines/08-storefront-and-flags.jpg",
+    alt: "Storefront with the FOLD mark on the window and colored fabric flags on a line",
+    caption: "Application · Storefront & flags",
+  },
+  {
+    src: "/work/the-fold/guidelines/09-website.jpg",
+    alt: "Website mockup with the headline Affirmative Futures",
+    caption: "Application · Website",
+  },
+];
+
 export default function TheFoldPortfolioPage() {
   return (
     <div className="folio-stage">
@@ -129,10 +178,42 @@ export default function TheFoldPortfolioPage() {
               </a>
             </section>
 
-            {/* 02 · Logomarks & Modular Identity */}
-            <section className="case-section" aria-labelledby="case-marks">
+            {/* 02 · Brand Guidelines */}
+            <section className="case-section" aria-labelledby="case-guidelines">
               <div className="case-section-head">
                 <span className="mono-index">02</span>
+                <div>
+                  <h2 id="case-guidelines" className="gothic case-section-title">
+                    Brand Guidelines
+                  </h2>
+                  <p className="eyebrow">Roots, Type, Color, Assets &amp; Application</p>
+                </div>
+              </div>
+
+              <p className="case-copy">
+                Selected pages from the guideline deck. Three principles shaped the work:
+                emergence, overlapping connection, and finding synthesis between organic and
+                algorithmic forms. The palette follows printmaking, where two inks laid over each
+                other make a third.
+              </p>
+
+              <div className="case-slides-grid">
+                {GUIDELINE_SLIDES.map((slide) => (
+                  <figure
+                    key={slide.src}
+                    className={`case-slide ${slide.wide ? "case-slide--wide" : ""}`}
+                  >
+                    <img src={slide.src} alt={slide.alt} loading="lazy" />
+                    <figcaption className="case-slide-caption">{slide.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+
+            {/* 03 · Logomarks & Modular Identity */}
+            <section className="case-section" aria-labelledby="case-marks">
+              <div className="case-section-head">
+                <span className="mono-index">03</span>
                 <div>
                   <h2 id="case-marks" className="gothic case-section-title">
                     Logomarks &amp; Modular Identity
@@ -168,10 +249,10 @@ export default function TheFoldPortfolioPage() {
               </div>
             </section>
 
-            {/* 03 · Color & Typography Canon */}
+            {/* 04 · Color & Typography Canon */}
             <section className="case-section" aria-labelledby="case-canon">
               <div className="case-section-head">
-                <span className="mono-index">03</span>
+                <span className="mono-index">04</span>
                 <div>
                   <h2 id="case-canon" className="gothic case-section-title">
                     Color &amp; Typography Canon
@@ -214,10 +295,10 @@ export default function TheFoldPortfolioPage() {
               </div>
             </section>
 
-            {/* 04 · Visual World */}
+            {/* 05 · Visual World */}
             <section className="case-section" aria-labelledby="case-world">
               <div className="case-section-head">
-                <span className="mono-index">04</span>
+                <span className="mono-index">05</span>
                 <div>
                   <h2 id="case-world" className="gothic case-section-title">
                     Visual World
@@ -243,10 +324,10 @@ export default function TheFoldPortfolioPage() {
               </div>
             </section>
 
-            {/* 05 · Cooperative Program Design */}
+            {/* 06 · Cooperative Program Design */}
             <section className="case-section" aria-labelledby="case-ops">
               <div className="case-section-head">
-                <span className="mono-index">05</span>
+                <span className="mono-index">06</span>
                 <div>
                   <h2 id="case-ops" className="gothic case-section-title">
                     Cooperative Program &amp; Operations
